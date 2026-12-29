@@ -1,0 +1,127 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  body {
+    background-color: #f7f8f5;
+    color: #090d0b;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: #075b3b;
+    color: #f7f8f5;
+  }
+}
+
+/* Custom luxury scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #062a20;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #c9a45c, #075b3b);
+  border-radius: 999px;
+}
+
+/* Ripple animation for water/liquid buttons */
+@keyframes rippleExpand {
+  0% {
+    transform: scale(0);
+    opacity: 0.45;
+  }
+  100% {
+    transform: scale(3.6);
+    opacity: 0;
+  }
+}
+
+.liquid-ripple-circle {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.55) 0%, rgba(201, 164, 92, 0.25) 70%, transparent 100%);
+  transform: scale(0);
+  animation: rippleExpand 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  pointer-events: none;
+}
+
+/* Subtle fluid gradient drift */
+@keyframes fluidShift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.fluid-gradient-bg {
+  background: linear-gradient(125deg, #062a20 0%, #075b3b 32%, #090d0b 65%, #062a20 100%);
+  background-size: 220% 220%;
+  animation: fluidShift 14s ease-in-out infinite;
+}
+
+/* Slow ken-burns zoom for hero slides */
+@keyframes heroKenBurns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.08) translate3d(-0.6%, -0.6%, 0);
+  }
+}
+
+.animate-ken-burns {
+  animation: heroKenBurns 12s ease-out forwards;
+}
+
+/* Gentle SVG wave motion */
+@keyframes waveSlide {
+  0% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(-2%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.animate-wave-slow {
+  animation: waveSlide 11s ease-in-out infinite;
+}
+
+/* Droplet float */
+@keyframes dropletFloat {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+    opacity: 0.28;
+  }
+  50% {
+    transform: translateY(-22px) scale(1.06);
+    opacity: 0.55;
+  }
+}
+
+.animate-droplet {
+  animation: dropletFloat 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ken-burns,
+  .animate-wave-slow,
+  .animate-droplet,
+  .fluid-gradient-bg {
+    animation: none !important;
+  }
+}
